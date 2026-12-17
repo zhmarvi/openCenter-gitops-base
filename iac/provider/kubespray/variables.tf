@@ -396,7 +396,7 @@ variable "os_hardening_enabled" {
 
 variable "ansible_hardening_version" {
   type    = string
-  default = "stable/2025.1"
+  default = "unmaintained/2025.1"
 }
 
 variable "ssh_key_path" {
