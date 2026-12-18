@@ -44,14 +44,15 @@ kube_oidc_auth: ${kube_oidc_auth_enabled}
 ## To use OpenID you have to deploy additional an OpenID Provider (e.g Dex, Keycloak, ...)
 
 %{ if kube_oidc_auth_enabled == true ~}
-kube_oidc_url: "${kube_oidc_url}"
-kube_oidc_client_id: ${kube_oidc_client_id}  
-# Optional settings for OIDC
-kube_oidc_ca_file: "${kube_oidc_ca_file}"
-kube_oidc_username_claim: ${kube_oidc_username_claim} 
-kube_oidc_username_prefix: '${kube_oidc_username_prefix}'
-kube_oidc_groups_claim: ${kube_oidc_groups_claim}  
-kube_oidc_groups_prefix: '${kube_oidc_groups_prefix}'
+kube_oidc_url: ${jsonencode(kube_oidc_url)}
+kube_oidc_client_id: ${jsonencode(kube_oidc_client_id)}
+%{ if kube_oidc_ca_file != "" ~}
+kube_oidc_ca_file: ${jsonencode(kube_oidc_ca_file)}
+%{ endif ~}
+kube_oidc_username_claim: ${jsonencode(kube_oidc_username_claim)}
+kube_oidc_username_prefix: ${jsonencode(kube_oidc_username_prefix)}
+kube_oidc_groups_claim: ${jsonencode(kube_oidc_groups_claim)}
+kube_oidc_groups_prefix: ${jsonencode(kube_oidc_groups_prefix)}
 %{ endif }
 ## Variables to control webhook authn/authz
 # kube_webhook_token_auth: false

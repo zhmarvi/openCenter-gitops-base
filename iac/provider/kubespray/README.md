@@ -37,7 +37,7 @@
 | kube_oidc_auth_enabled | bool | false | Enable OIDC authentication |
 | kube_oidc_url | string | "" | OIDC provider URL |
 | kube_oidc_client_id | string | "kubernetes" | OIDC client ID |
-| kube_oidc_ca_file | string | "/etc/kubernetes/ssl/ca.pem" | CA file for OIDC provider |
+| kube_oidc_ca_file | string | "/etc/kubernetes/ssl/ca.pem" | CA file for OIDC provider. Set to an empty string to use the API server’s system trust store. |
 | kube_oidc_username_claim | string | "sub" | JWT claim for username |
 | kube_oidc_username_prefix | string | 'oidc:' | Prefix for OIDC usernames |
 | kube_oidc_groups_claim | string | "groups" | JWT claim for groups |
